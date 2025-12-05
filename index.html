@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>CHM 101/FSC 112 - General Chemistry I - Complete Lecture</title>
+    <style>
+        /* Import Google Fonts - KEPT ORIGINAL */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Slab:wght@300;400;600&family=Montserrat:wght@400;500;700&display=swap');
+        
+        /* Reset and base styles - KEPT ORIGINAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        :root {
+            --primary: #1a2980;
+            --secondary: #26d0ce;
+            --accent: #FF6B6B;
+            --success: #06D6A0;
+            --warning: #FFD166;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* MOBILE OPTIMIZATION: Disable animations on mobile to save battery */
+        @media (max-width: 768px) {
+            .bg-element {
+                display: none !important;
+            }
+            
+            .header-section::before {
+                animation: none !important;
+            }
+        }
+        
+        /* Animated Background Elements - KEPT ORIGINAL */
+        .bg-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+            font-size: 24px;
+        }
+        
+        .atom-bg { animation: float 25s infinite linear; }
+        .ion-bg { animation: float 30s infinite linear reverse; }
+        .molecule-bg { animation: float 35s infinite linear; }
+        .electron-bg { animation: float 20s infinite linear reverse; }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* Main container - MOBILE OPTIMIZED */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        /* MOBILE: Adjust container margins */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px 5px;
+                border-radius: 15px;
+                margin-top: 15px;
+                margin-bottom: 15px;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                margin: 5px;
+                border-radius: 10px;
+            }
+        }
+        
+        /* Header section - MOBILE OPTIMIZED */
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* MOBILE: Header spacing */
+        @media (max-width: 768px) {
+            .header-section {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-section {
+                padding: 25px 15px;
+            }
+        }
+        
+        .header-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.2;
+            animation: rotate 60s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .course-code {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        /* MOBILE: Adjust course code */
+        @media (max-width: 768px) {
+            .course-code {
+                font-size: 22px;
+                letter-spacing: 2px;
+                margin-bottom: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .course-code {
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+        }
+        
+        .course-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust course title */
+        @media (max-width: 768px) {
+            .course-title {
+                font-size: 32px;
+                margin-bottom: 12px;
+                line-height: 1.2;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .course-title {
+                font-size: 26px;
+                margin-bottom: 10px;
+            }
+        }
+        
+        .instructor {
+            font-size: 22px;
+            font-weight: 300;
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust instructor */
+        @media (max-width: 768px) {
+            .instructor {
+                font-size: 18px;
+                padding: 8px 20px;
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .instructor {
+                font-size: 16px;
+                padding: 6px 15px;
+                margin-top: 10px;
+            }
+        }
+        
+        /* Content sections - MOBILE OPTIMIZED */
+        .content-section {
+            padding: 40px;
+            min-height: auto;
+        }
+        
+        /* MOBILE: Content spacing */
+        @media (max-width: 768px) {
+            .content-section {
+                padding: 25px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .content-section {
+                padding: 20px 15px;
+            }
+        }
+        
+        /* Slides container - MOBILE OPTIMIZED */
+        .slides-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        /* MOBILE: Stack slides vertically */
+        @media (max-width: 768px) {
+            .slides-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slides-container {
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+        }
+        
+        /* Slide cards - MOBILE OPTIMIZED */
+        .slide-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid;
+            position: relative;
+            overflow: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* Disable hover effects on touch devices */
+        @media (hover: hover) {
+            .slide-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            }
+        }
+        
+        .slide-card:nth-child(8n+1) { border-color: #FF6B6B; }
+        .slide-card:nth-child(8n+2) { border-color: #4ECDC4; }
+        .slide-card:nth-child(8n+3) { border-color: #FFD166; }
+        .slide-card:nth-child(8n+4) { border-color: #06D6A0; }
+        .slide-card:nth-child(8n+5) { border-color: #118AB2; }
+        .slide-card:nth-child(8n+6) { border-color: #7209B7; }
+        .slide-card:nth-child(8n+7) { border-color: #F15BB5; }
+        .slide-card:nth-child(8n+8) { border-color: #FF9E00; }
+        
+        /* MOBILE: Adjust slide card padding */
+        @media (max-width: 768px) {
+            .slide-card {
+                padding: 25px 20px;
+                border-radius: 12px;
+                border-width: 4px;
+            }
+            
+            /* Full width for the atomicity table slide on mobile */
+            .slide-card[style*="grid-column: span 2"] {
+                grid-column: span 1 !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slide-card {
+                padding: 20px 15px;
+                border-radius: 10px;
+                border-width: 3px;
+            }
+        }
+        
+        .slide-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* MOBILE: Adjust slide icon */
+        @media (max-width: 768px) {
+            .slide-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                margin-bottom: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slide-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+        }
+        
+        .slide-card:nth-child(8n+1) .slide-icon { background: linear-gradient(135deg, #FF6B6B, #ff8e8e); }
+        .slide-card:nth-child(8n+2) .slide-icon { background: linear-gradient(135deg, #4ECDC4, #6de2db); }
+        .slide-card:nth-child(8n+3) .slide-icon { background: linear-gradient(135deg, #FFD166, #ffe08e); }
+        .slide-card:nth-child(8n+4) .slide-icon { background: linear-gradient(135deg, #06D6A0, #2cecb8); }
+        .slide-card:nth-child(8n+5) .slide-icon { background: linear-gradient(135deg, #118AB2, #2aa5d1); }
+        .slide-card:nth-child(8n+6) .slide-icon { background: linear-gradient(135deg, #7209B7, #943ccf); }
+        .slide-card:nth-child(8n+7) .slide-icon { background: linear-gradient(135deg, #F15BB5, #f87bc9); }
+        .slide-card:nth-child(8n+8) .slide-icon { background: linear-gradient(135deg, #FF9E00, #ffb740); }
+        
+        .slide-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+            padding-bottom: 10px;
+            border-bottom: 2px dashed rgba(0, 0, 0, 0.1);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust slide title */
+        @media (max-width: 768px) {
+            .slide-title {
+                font-size: 20px;
+                margin-bottom: 12px;
+                padding-bottom: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slide-title {
+                font-size: 18px;
+                margin-bottom: 10px;
+                padding-bottom: 6px;
+            }
+        }
+        
+        .content {
+            font-size: 16px;
+            line-height: 1.6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust content font size */
+        @media (max-width: 768px) {
+            .content {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .content {
+                font-size: 14px;
+                line-height: 1.4;
+            }
+        }
+        
+        .bullet-point {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust bullet points */
+        @media (max-width: 480px) {
+            .bullet-point {
+                padding-left: 15px;
+                margin-bottom: 10px;
+            }
+        }
+        
+        .bullet-point > .arrow {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 700;
+            color: inherit;
+        }
+        
+        .indent {
+            margin-left: 20px;
+            margin-top: 6px;
+            color: #555;
+            font-size: 14px;
+            padding-left: 8px;
+            border-left: 2px solid #eee;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust indent */
+        @media (max-width: 480px) {
+            .indent {
+                margin-left: 15px;
+                font-size: 13px;
+            }
+        }
+        
+        /* Responsive Table Styling - MOBILE OPTIMIZED */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Better scroll on mobile */
+        .table-container::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .table-container::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.2);
+            border-radius: 3px;
+        }
+        
+        .chemistry-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 700px; /* Ensures table doesn't get too narrow */
+        }
+        
+        /* MOBILE: Adjust table minimum width */
+        @media (max-width: 768px) {
+            .chemistry-table {
+                min-width: 600px;
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chemistry-table {
+                min-width: 500px;
+                font-size: 12px;
+            }
+        }
+        
+        .chemistry-table th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+        
+        /* MOBILE: Adjust table headers */
+        @media (max-width: 768px) {
+            .chemistry-table th {
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chemistry-table th {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+        }
+        
+        .chemistry-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust table cells */
+        @media (max-width: 768px) {
+            .chemistry-table td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .chemistry-table td {
+                padding: 8px 6px;
+                font-size: 12px;
+            }
+        }
+        
+        .chemistry-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .chemistry-table tr:hover {
+            background-color: #e9f7fe;
+            transition: background-color 0.2s ease;
+        }
+        
+        .formula-cell {
+            font-family: 'Times New Roman', serif;
+            font-weight: bold;
+            color: #1565c0;
+            background: #e3f2fd;
+            padding: 8px 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: inline-block;
+            word-break: break-word;
+        }
+        
+        .atomicity-cell {
+            font-weight: bold;
+            color: #d81b60;
+            background: #fce4ec;
+            padding: 8px 12px;
+            border-radius: 5px;
+            text-align: center;
+            display: inline-block;
+        }
+        
+        /* MOBILE: Adjust formula and atomicity cells */
+        @media (max-width: 768px) {
+            .formula-cell,
+            .atomicity-cell {
+                padding: 6px 8px;
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .formula-cell,
+            .atomicity-cell {
+                padding: 5px 6px;
+                font-size: 12px;
+            }
+        }
+        
+        .use-cell {
+            max-width: 200px;
+            line-height: 1.4;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .table-explanation {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust table explanation */
+        @media (max-width: 768px) {
+            .table-explanation {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .table-explanation {
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
+        
+        .table-explanation h4 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Quiz Section - MOBILE OPTIMIZED */
+        .quiz-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            border: 2px solid #dee2e6;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust quiz section */
+        @media (max-width: 768px) {
+            .quiz-section {
+                padding: 20px;
+                margin-top: 30px;
+                margin-bottom: 30px;
+                border-radius: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-section {
+                padding: 15px;
+                margin-top: 25px;
+                margin-bottom: 25px;
+                border-radius: 10px;
+            }
+        }
+        
+        .quiz-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* MOBILE: Adjust quiz title */
+        @media (max-width: 768px) {
+            .quiz-title {
+                font-size: 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-title {
+                font-size: 22px;
+            }
+        }
+        
+        .quiz-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        /* MOBILE: Adjust quiz subtitle */
+        @media (max-width: 480px) {
+            .quiz-subtitle {
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+        }
+        
+        .quiz-questions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        
+        /* MOBILE: Adjust quiz questions gap */
+        @media (max-width: 768px) {
+            .quiz-questions-container {
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-questions-container {
+                gap: 15px;
+            }
+        }
+        
+        .quiz-question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        /* MOBILE: Adjust question card */
+        @media (max-width: 768px) {
+            .quiz-question-card {
+                padding: 15px;
+                border-radius: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-question-card {
+                padding: 12px;
+                border-radius: 8px;
+                border-left-width: 3px;
+            }
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 600;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        /* MOBILE: Adjust question number */
+        @media (max-width: 768px) {
+            .question-number {
+                width: 25px;
+                height: 25px;
+                line-height: 25px;
+                font-size: 13px;
+                margin-right: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .question-number {
+                width: 22px;
+                height: 22px;
+                line-height: 22px;
+                font-size: 12px;
+                margin-right: 6px;
+            }
+        }
+        
+        .question-text {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust question text */
+        @media (max-width: 768px) {
+            .question-text {
+                font-size: 15px;
+                margin-bottom: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .question-text {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+        }
+        
+        .quiz-options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            width: 100%;
+        }
+        
+        /* MOBILE: Stack options vertically */
+        @media (max-width: 768px) {
+            .quiz-options-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+        
+        .quiz-option {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            min-height: 50px;
+            -webkit-tap-highlight-color: transparent;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* Better touch targets on mobile */
+        @media (max-width: 768px) {
+            .quiz-option {
+                padding: 15px;
+                min-height: 60px;
+            }
+        }
+        
+        /* Disable hover effects on touch devices */
+        @media (hover: hover) {
+            .quiz-option:hover {
+                background: #e9ecef;
+                border-color: #adb5bd;
+                transform: translateY(-2px);
+            }
+        }
+        
+        /* Active state for touch devices */
+        .quiz-option:active {
+            background: #e9ecef;
+            border-color: #adb5bd;
+            transform: scale(0.98);
+        }
+        
+        .quiz-option.selected {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            background: #6c757d;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 22px;
+            font-weight: 600;
+            margin-right: 10px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        
+        /* MOBILE: Adjust option letter */
+        @media (max-width: 768px) {
+            .option-letter {
+                width: 25px;
+                height: 25px;
+                line-height: 25px;
+                font-size: 13px;
+                margin-right: 12px;
+            }
+        }
+        
+        .option-text {
+            flex-grow: 1;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* Quiz Controls - MOBILE OPTIMIZED */
+        .quiz-controls {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        /* MOBILE: Adjust quiz controls */
+        @media (max-width: 768px) {
+            .quiz-controls {
+                margin-top: 30px;
+                padding-top: 15px;
+            }
+        }
+        
+        /* Results Section - MOBILE OPTIMIZED */
+        .quiz-results {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #28a745;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust results section */
+        @media (max-width: 768px) {
+            .quiz-results {
+                padding: 20px;
+                margin-top: 30px;
+                border-radius: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-results {
+                padding: 15px;
+                margin-top: 25px;
+                border-radius: 10px;
+            }
+        }
+        
+        .score-display {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0;
+            line-height: 1;
+        }
+        
+        /* MOBILE: Adjust score display */
+        @media (max-width: 768px) {
+            .score-display {
+                font-size: 36px;
+                margin: 15px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .score-display {
+                font-size: 32px;
+                margin: 10px 0;
+            }
+        }
+        
+        .percentage {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* MOBILE: Adjust percentage */
+        @media (max-width: 480px) {
+            .percentage {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+        }
+        
+        .result-message {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 25px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust result message */
+        @media (max-width: 480px) {
+            .result-message {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+        }
+        
+        /* Buttons - MOBILE OPTIMIZED */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(26, 41, 128, 0.3);
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 44px; /* Minimum touch target size */
+            min-width: 44px; /* Minimum touch target size */
+        }
+        
+        /* Better touch targets */
+        @media (max-width: 768px) {
+            .btn {
+                padding: 14px 28px;
+                font-size: 16px;
+                min-height: 48px;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* Disable hover effects on touch devices */
+        @media (hover: hover) {
+            .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(26, 41, 128, 0.4);
+            }
+        }
+        
+        /* Active state for touch devices */
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        /* MOBILE: Stack buttons vertically */
+        @media (max-width: 768px) {
+            .quiz-controls {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-outline:hover {
+                background: var(--primary);
+                color: white;
+            }
+        }
+        
+        /* Recap Section - MOBILE OPTIMIZED */
+        .recap-section {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            border-left: 5px solid #28a745;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust recap section */
+        @media (max-width: 768px) {
+            .recap-section {
+                padding: 20px;
+                margin: 25px 0;
+                border-left-width: 4px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .recap-section {
+                padding: 15px;
+                margin: 20px 0;
+                border-left-width: 3px;
+            }
+        }
+        
+        .recap-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #155724;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* MOBILE: Adjust recap title */
+        @media (max-width: 768px) {
+            .recap-title {
+                font-size: 20px;
+                margin-bottom: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .recap-title {
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+        }
+        
+        /* Resource links - MOBILE OPTIMIZED */
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        /* MOBILE: Stack resource links vertically */
+        @media (max-width: 768px) {
+            .resource-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+        
+        .resource-link {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* Disable hover effects on touch devices */
+        @media (hover: hover) {
+            .resource-link:hover {
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* Active state for touch devices */
+        .resource-link:active {
+            transform: scale(0.98);
+        }
+        
+        /* MOBILE: Full width for resource links */
+        @media (max-width: 768px) {
+            .resource-link {
+                min-width: 100%;
+                max-width: 100%;
+                padding: 15px;
+            }
+        }
+        
+        /* Footer - MOBILE OPTIMIZED */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust footer */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer {
+                padding: 15px;
+            }
+        }
+        
+        .designer-credit {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* MOBILE: Adjust designer credit */
+        @media (max-width: 480px) {
+            .designer-credit {
+                font-size: 12px;
+                margin-top: 15px;
+            }
+        }
+        
+        .designer-credit a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Chemical formula styling - KEPT ORIGINAL */
+        .chemical-formula {
+            font-family: 'Times New Roman', serif;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 4px 10px;
+            border-radius: 5px;
+            border: 1px solid #90caf9;
+            font-weight: bold;
+            color: #1565c0;
+            display: inline-block;
+            margin: 2px;
+            box-shadow: 0 2px 5px rgba(21, 101, 192, 0.1);
+            font-size: 14px;
+            word-break: break-word;
+        }
+        
+        /* MOBILE: Adjust chemical formula */
+        @media (max-width: 480px) {
+            .chemical-formula {
+                padding: 3px 8px;
+                font-size: 13px;
+            }
+        }
+        
+        /* Concept Explanation Box - KEPT ORIGINAL */
+        .concept-box {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* MOBILE: Adjust concept box */
+        @media (max-width: 768px) {
+            .concept-box {
+                padding: 15px;
+                margin: 15px 0;
+            }
+        }
+        
+        .concept-title {
+            color: #e65100;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* MOBILE: Adjust concept title */
+        @media (max-width: 480px) {
+            .concept-title {
+                font-size: 15px;
+                margin-bottom: 8px;
+            }
+        }
+        
+        /* Responsive design - MOBILE FIRST - KEPT ORIGINAL BUT ENHANCED */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header-section {
+                padding: 30px 20px;
+            }
+            
+            .course-title {
+                font-size: 28px;
+            }
+            
+            .course-code {
+                font-size: 20px;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .slides-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .slide-card {
+                padding: 20px;
+            }
+            
+            .slide-title {
+                font-size: 20px;
+            }
+            
+            .content {
+                font-size: 15px;
+            }
+            
+            /* Table mobile fixes */
+            .table-container {
+                border-radius: 8px;
+                margin: 15px -10px;
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            .chemistry-table {
+                font-size: 13px;
+            }
+            
+            .chemistry-table th,
+            .chemistry-table td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+            
+            .formula-cell,
+            .atomicity-cell {
+                padding: 6px 8px;
+                font-size: 13px;
+            }
+            
+            /* Quiz mobile fixes */
+            .quiz-section {
+                padding: 20px;
+                margin: 30px 0;
+            }
+            
+            .quiz-title {
+                font-size: 24px;
+            }
+            
+            .quiz-questions-container {
+                gap: 20px;
+            }
+            
+            .quiz-question-card {
+                padding: 15px;
+            }
+            
+            .question-text {
+                font-size: 15px;
+            }
+            
+            .quiz-options-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .quiz-option {
+                padding: 10px 12px;
+                min-height: 45px;
+                font-size: 14px;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                line-height: 20px;
+                font-size: 11px;
+            }
+            
+            .score-display {
+                font-size: 36px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+                width: 100%;
+                margin-bottom: 10px;
+                justify-content: center;
+            }
+            
+            .resource-link {
+                min-width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .course-title {
+                font-size: 24px;
+            }
+            
+            .instructor {
+                font-size: 18px;
+                padding: 8px 16px;
+            }
+            
+            .quiz-title {
+                font-size: 22px;
+            }
+            
+            .question-text {
+                font-size: 14px;
+            }
+            
+            .quiz-option {
+                font-size: 13px;
+            }
+            
+            .score-display {
+                font-size: 32px;
+            }
+            
+            .chemistry-table th,
+            .chemistry-table td {
+                padding: 8px 6px;
+                font-size: 12px;
+            }
+            
+            .formula-cell,
+            .atomicity-cell {
+                padding: 4px 6px;
+                font-size: 12px;
+            }
+        }
+        
+        /* Print styles - KEPT ORIGINAL */
+        @media print {
+            body {
+                background: white !important;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                margin: 0;
+            }
+            
+            .footer, .btn {
+                display: none !important;
+            }
+            
+            .content-section {
+                padding: 20px !important;
+            }
+            
+            .quiz-section {
+                page-break-before: always;
+            }
+        }
+        
+        /* Prevent text selection on interactive elements */
+        .quiz-option, .btn, .slide-card {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        /* Allow text selection on content */
+        .content, .question-text, .option-text, .concept-box, .table-explanation {
+            user-select: text;
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+        }
+        
+        /* Improve scrolling performance */
+        .slides-container, .quiz-questions-container {
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        
+        /* Better font rendering on mobile */
+        body {
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+    <!-- Font Awesome - KEPT ORIGINAL -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements - KEPT ORIGINAL -->
+    <div id="animated-bg"></div>
+    
+    <div class="container" id="pdf-content">
+        <!-- Header Section - KEPT ORIGINAL -->
+        <div class="header-section">
+            <div class="course-code">CHM 101/FSC 112</div>
+            <div class="course-title">GENERAL CHEMISTRY I</div>
+            <div class="instructor">
+                <i class="fas fa-chalkboard-teacher"></i> Dr. C. Dueke-Éže
+            </div>
+        </div>
+        
+        <!-- Main Content - KEPT ORIGINAL -->
+        <div class="content-section">
+            <!-- Lecture Slides - KEPT ORIGINAL -->
+            <div class="slides-container">
+                <!-- Slide 1: Outlines - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-list-ol"></i>
+                    </div>
+                    <h2 class="slide-title">Course Outlines</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> Define atoms, elements, molecules, compounds, ions
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> Modern electronic theory of atoms
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> Electronic configurations on periodic table
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> Chemical formulas and nomenclature
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> Ionic vs molecular compounds
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2: Atom & Molecule Definitions - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h2 class="slide-title">Atoms & Molecules</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Atom:</strong> Basic unit of chemical element
+                            <div class="indent">
+                                <i class="fas fa-cube" style="color: #FF6B6B;"></i> Building blocks of all matter
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Subatomic particles:</strong>
+                            <div class="indent">
+                                <span class="chemical-formula">Protons (+)</span>, 
+                                <span class="chemical-formula">Electrons (-)</span>, 
+                                <span class="chemical-formula">Neutrons (0)</span>
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Molecule:</strong> Two or more atoms chemically bonded
+                            <div class="indent">
+                                Same element: <span class="chemical-formula">O₂</span>, <span class="chemical-formula">N₂</span>
+                                <br>Different elements: <span class="chemical-formula">H₂O</span>, <span class="chemical-formula">CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3: Elements - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h2 class="slide-title">Elements</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Definition:</strong> Substance of one atom type only
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Example:</strong> Hydrogen element
+                            <div class="indent">
+                                <span class="chemical-formula">H</span> = 1 proton + 1 electron
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Key Concept:</strong>
+                            <div class="indent">
+                                Element = One type of atom only
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Periodic Table:</strong> 118 known elements
+                            <div class="indent">
+                                94 naturally occurring + 24 synthetic
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4: Compounds - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h2 class="slide-title">Compounds</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Definition:</strong> Substance with ≥2 different elements
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Examples:</strong>
+                            <div class="indent">
+                                <span class="chemical-formula">H₂O</span> (Water), 
+                                <span class="chemical-formula">CO₂</span> (Carbon dioxide)
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Important Relationship:</strong>
+                            <div class="indent">
+                                All compounds are molecules<br>
+                                BUT not all molecules are compounds
+                            </div>
+                        </div>
+                        <div class="concept-box">
+                            <h4 class="concept-title"><i class="fas fa-lightbulb"></i> Understanding the Difference</h4>
+                            <p><strong>Molecule:</strong> Any group of atoms bonded together</p>
+                            <p><strong>Compound:</strong> Only molecules with different types of atoms</p>
+                            <p><span class="chemical-formula">O₂</span> = Molecule (not compound)</p>
+                            <p><span class="chemical-formula">H₂O</span> = Molecule AND compound</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 5: IONS - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h2 class="slide-title">Ions & Electrical Charge</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Ion:</strong> Atom/group with electric charge
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Formation:</strong> Gain/lose electrons
+                            <div class="indent">
+                                When protons ≠ electrons → Ion formed
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Cations (+):</strong> Lose electrons
+                            <div class="indent">
+                                Metals (left side of periodic table)
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Anions (-):</strong> Gain electrons
+                            <div class="indent">
+                                Non-metals (right side of periodic table)
+                            </div>
+                        </div>
+                        <div class="concept-box">
+                            <h4 class="concept-title"><i class="fas fa-charging-station"></i> Ion Charge Rules</h4>
+                            <p><strong>Group I Metals:</strong> Lose 1 electron → +1 charge</p>
+                            <p><strong>Group II Metals:</strong> Lose 2 electrons → +2 charge</p>
+                            <p><strong>Group III Metals:</strong> Lose 3 electrons → +3 charge</p>
+                            <p><strong>Non-metals:</strong> Gain electrons → Negative charge</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 6: Chemical Formulas - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h2 class="slide-title">Chemical Formulas</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Rule #1:</strong> Compounds are electrically neutral
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>3-Step Method:</strong>
+                            <div class="indent">
+                                1. Cation charge → Anion subscript<br>
+                                2. Anion charge → Cation subscript<br>
+                                3. Simplify to lowest ratio
+                            </div>
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Example: Magnesium Oxide</strong>
+                            <div class="indent">
+                                <span class="chemical-formula">Mg²⁺ + O²⁻ → MgO</span> (Not Mg₂O₂)
+                            </div>
+                            <div class="indent">
+                                <span class="chemical-formula">Al³⁺ + O²⁻ → Al₂O₃</span>
+                            </div>
+                        </div>
+                        <div class="concept-box">
+                            <h4 class="concept-title"><i class="fas fa-balance-scale"></i> Charge Balance Principle</h4>
+                            <p>Total positive charge = Total negative charge</p>
+                            <p><span class="chemical-formula">Na⁺ + Cl⁻ → NaCl</span> (1+ + 1- = 0)</p>
+                            <p><span class="chemical-formula">Ca²⁺ + 2Cl⁻ → CaCl₂</span> (2+ + 1- + 1- = 0)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 7: Atomicity - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-hashtag"></i>
+                    </div>
+                    <h2 class="slide-title">Atomicity</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Definition:</strong> Number of atoms in one molecule
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Categories:</strong>
+                            <div class="indent">
+                                • Monoatomic = 1 atom (He, Ne, metals)<br>
+                                • Diatomic = 2 atoms (H₂, O₂, N₂)<br>
+                                • Triatomic = 3 atoms (O₃, CO₂)<br>
+                                • Tetraatomic = 4 atoms (P₄, SO₃)<br>
+                                • Polyatomic = >4 atoms (S₈)
+                            </div>
+                        </div>
+                        <div class="concept-box">
+                            <h4 class="concept-title"><i class="fas fa-question-circle"></i> How to Calculate Atomicity</h4>
+                            <p>1. Write the chemical formula</p>
+                            <p>2. Count ALL atoms (including those in parentheses)</p>
+                            <p>3. Multiply subscripts outside parentheses</p>
+                            <p><strong>Example:</strong> Ca(H₂PO₄)₂ = 1 Ca + 4 H + 2 P + 8 O = 15 atoms</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 8: Atomicity Table (Improved) - KEPT ORIGINAL -->
+                <div class="slide-card" style="grid-column: span 2;">
+                    <div class="slide-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <h2 class="slide-title">Common Compounds & Their Atomicity</h2>
+                    
+                    <div class="table-explanation">
+                        <h4><i class="fas fa-info-circle"></i> Understanding This Table</h4>
+                        <p><strong>Atomicity</strong> = Total number of atoms in one molecule. Count all atoms including those in parentheses.</p>
+                        <p><strong>Example:</strong> Ca(H₂PO₄)₂ = Ca(1) + H(2×2=4) + P(1×2=2) + O(4×2=8) = 15 atoms total</p>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="chemistry-table">
+                            <thead>
+                                <tr>
+                                    <th>Compound Name</th>
+                                    <th>Common Use</th>
+                                    <th>Chemical Formula</th>
+                                    <th>Atomicity</th>
+                                    <th>Calculation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Calcium carbonate</strong></td>
+                                    <td class="use-cell">Limestone, Bones, Antacids</td>
+                                    <td><span class="formula-cell">CaCO₃</span></td>
+                                    <td><span class="atomicity-cell">5</span></td>
+                                    <td>1 Ca + 1 C + 3 O = 5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Aspirin</strong></td>
+                                    <td class="use-cell">Pain reliever, Anti-inflammatory</td>
+                                    <td><span class="formula-cell">C₉H₈O₄</span></td>
+                                    <td><span class="atomicity-cell">21</span></td>
+                                    <td>9 C + 8 H + 4 O = 21</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Iron(III) hydroxide</strong></td>
+                                    <td class="use-cell">Water treatment, Cosmetics</td>
+                                    <td><span class="formula-cell">Fe(OH)₃</span></td>
+                                    <td><span class="atomicity-cell">7</span></td>
+                                    <td>1 Fe + 3 O + 3 H = 7</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Paradichlorobenzene</strong></td>
+                                    <td class="use-cell">Mothballs, Deodorizer</td>
+                                    <td><span class="formula-cell">C₆H₄Cl₂</span></td>
+                                    <td><span class="atomicity-cell">12</span></td>
+                                    <td>6 C + 4 H + 2 Cl = 12</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Magnesium hydroxide</strong></td>
+                                    <td class="use-cell">Milk of magnesia, Antacid</td>
+                                    <td><span class="formula-cell">Mg(OH)₂</span></td>
+                                    <td><span class="atomicity-cell">5</span></td>
+                                    <td>1 Mg + 2 O + 2 H = 5</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Trinitrotoluene (TNT)</strong></td>
+                                    <td class="use-cell">Explosive, Demolition</td>
+                                    <td><span class="formula-cell">C₇H₅N₃O₆</span></td>
+                                    <td><span class="atomicity-cell">21</span></td>
+                                    <td>7 C + 5 H + 3 N + 6 O = 21</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pyrite</strong></td>
+                                    <td class="use-cell">"Fool's gold", Sulfur source</td>
+                                    <td><span class="formula-cell">FeS₂</span></td>
+                                    <td><span class="atomicity-cell">3</span></td>
+                                    <td>1 Fe + 2 S = 3</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Calcium phosphate</strong></td>
+                                    <td class="use-cell">Fertilizer, Bone strength</td>
+                                    <td><span class="formula-cell">Ca(H₂PO₄)₂</span></td>
+                                    <td><span class="atomicity-cell">15</span></td>
+                                    <td>1 Ca + 4 H + 2 P + 8 O = 15</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sulphuric acid</strong></td>
+                                    <td class="use-cell">Batteries, Fertilizer, Paper</td>
+                                    <td><span class="formula-cell">H₂SO₄</span></td>
+                                    <td><span class="atomicity-cell">7</span></td>
+                                    <td>2 H + 1 S + 4 O = 7</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-explanation">
+                        <h4><i class="fas fa-calculator"></i> Practice Exercise</h4>
+                        <p><strong>Calculate the atomicity of glucose (C₆H₁₂O₆):</strong></p>
+                        <p>6 Carbon + 12 Hydrogen + 6 Oxygen = <span class="chemical-formula">24 atoms total</span></p>
+                    </div>
+                </div>
+                
+                <!-- Slide 9: Class Work - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h2 class="slide-title">Class Work</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Predict: Ionic or Molecular?</strong>
+                        </div>
+                        <div class="indent">
+                            <strong>(a)</strong> <span class="chemical-formula">KI</span> → <strong>Ionic</strong> (Metal K + Non-metal I)<br>
+                            <strong>(b)</strong> <span class="chemical-formula">H₂O₂</span> → <strong>Molecular</strong> (Non-metals only)<br>
+                            <strong>(c)</strong> <span class="chemical-formula">CHCl₃</span> → <strong>Molecular</strong> (Non-metals only)<br>
+                            <strong>(d)</strong> <span class="chemical-formula">Li₂CO₃</span> → <strong>Ionic</strong> (Metal Li + Polyatomic ion CO₃²⁻)
+                        </div>
+                        <div class="concept-box">
+                            <h4 class="concept-title"><i class="fas fa-diagnoses"></i> Identification Guide</h4>
+                            <p><strong>Ionic:</strong> Metal + Non-metal OR Metal + Polyatomic ion</p>
+                            <p><strong>Molecular:</strong> Non-metals only (no metals)</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 10: Polyatomic Ions - KEPT ORIGINAL -->
+                <div class="slide-card">
+                    <div class="slide-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2 class="slide-title">Polyatomic Ions</h2>
+                    <div class="content">
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Definition:</strong> Group of atoms acting as single charged unit
+                        </div>
+                        <div class="bullet-point">
+                            <span class="arrow">›</span> <strong>Common Examples:</strong>
+                            <div class="indent">
+                                <span class="chemical-formula">NH₄⁺</span> Ammonium (+1)<br>
+                                <span class="chemical-formula">OH⁻</span> Hydroxide (-1)<br>
+                                <span class="chemical-formula">NO₃⁻</span> Nitrate (-1)<br>
+                                <span class="chemical-formula">CO₃²⁻</span> Carbonate (-2)<br>
+                                <span class="chemical-formula">SO₄²⁻</span> Sulfate (-2)<br>
+                                <span class="chemical-formula">PO₄³⁻</span> Phosphate (-3)
+                            </div>
+                        </div>
+                        <div class="concept-box">
+                            <h4 class="concept-title"><i class="fas fa-tags"></i> Naming Convention</h4>
+                            <p><strong>-ate ending:</strong> Most common form (SO₄²⁻ = sulfate)</p>
+                            <p><strong>-ite ending:</strong> One less oxygen (SO₃²⁻ = sulfite)</p>
+                            <p><strong>Prefix hypo-:</strong> Even less oxygen</p>
+                            <p><strong>Prefix per-:</strong> More oxygen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recap Section - KEPT ORIGINAL -->
+            <div class="recap-section">
+                <h3 class="recap-title"><i class="fas fa-check-circle"></i> Key Points Recap</h3>
+                <div class="content">
+                    <div class="bullet-point">
+                        <span class="arrow">✓</span> <strong>Atom:</strong> Smallest unit (p⁺, e⁻, n⁰)
+                    </div>
+                    <div class="bullet-point">
+                        <span class="arrow">✓</span> <strong>Element:</strong> One atom type only
+                    </div>
+                    <div class="bullet-point">
+                        <span class="arrow">✓</span> <strong>Molecule:</strong ≥2 atoms bonded
+                    </div>
+                    <div class="bullet-point">
+                        <span class="arrow">✓</span> <strong>Compound:</strong ≥2 different elements
+                    </div>
+                    <div class="bullet-point">
+                        <span class="arrow">✓</span> <strong>All compounds are molecules, but not vice versa</strong>
+                    </div>
+                    <div class="bullet-point">
+                        <span class="arrow">✓</span> <strong>Ionic:</strong> Metal + Non-metal; <strong>Molecular:</strong> Non-metals only
+                    </div>
+                    <div class="bullet-point">
+                        <span class="arrow">✓</span> <strong>Atomicity:</strong> Total atoms per molecule (count carefully!)
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Section - KEPT ORIGINAL -->
+            <div class="quiz-section" id="quiz">
+                <h2 class="quiz-title">Chemistry Quiz</h2>
+                <p class="quiz-subtitle">Test your knowledge with 30 questions. Select answers and check your score.</p>
+                
+                <div class="quiz-questions-container" id="quiz-questions">
+                    <!-- Questions will be generated by JavaScript -->
+                </div>
+                
+                <div class="quiz-controls">
+                    <button class="btn" id="submit-quiz">
+                        <i class="fas fa-check-circle"></i> Submit Quiz & See Score
+                    </button>
+                    <button class="btn btn-outline" id="reset-quiz">
+                        <i class="fas fa-redo"></i> Reset Quiz
+                    </button>
+                </div>
+                
+                <div class="quiz-results" id="quiz-results">
+                    <h3 style="color:#155724;font-size:24px;margin-bottom:15px;">Quiz Results</h3>
+                    <div class="score-display" id="score-display">0/30</div>
+                    <div class="percentage" id="percentage">0%</div>
+                    <div class="result-message" id="result-message"></div>
+                    <button class="btn" onclick="window.print()" style="margin-top:15px;">
+                        <i class="fas fa-download"></i> Download Results as PDF
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Resources Section - KEPT ORIGINAL -->
+            <div style="margin-top: 50px; padding: 25px; background: #f8f9fa; border-radius: 15px;">
+                <h2 style="color: var(--primary); margin-bottom: 20px; text-align: center;">Additional Resources</h2>
+                
+                <div class="resource-links">
+                    <div class="resource-link">
+                        <i class="fab fa-youtube" style="font-size:40px;color:#ff0000;margin-bottom:15px;"></i>
+                        <h3 style="color:var(--dark);margin-bottom:10px;">Video Lecture</h3>
+                        <p style="color:#666;margin-bottom:15px;font-size:14px;">Watch the full lecture again</p>
+                        <a href="https://www.youtube.com/live/tGM9I3grgko?si=gHRfF2Zqr93OY4LU" target="_blank" class="btn" style="padding:10px 20px;font-size:14px;">
+                            <i class="fas fa-play"></i> Watch Now
+                        </a>
+                    </div>
+                    
+                    <div class="resource-link">
+                        <i class="fab fa-whatsapp" style="font-size:40px;color:#25D366;margin-bottom:15px;"></i>
+                        <h3 style="color:var(--dark);margin-bottom:10px;">Contact Designer</h3>
+                        <p style="color:#666;margin-bottom:15px;font-size:14px;">Questions? Chat with Kennis</p>
+                        <a href="https://wa.me/qr/5XXPE2NTKQGSO1" target="_blank" class="btn" style="padding:10px 20px;font-size:14px;background:linear-gradient(135deg,#25D366,#128C7E);">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Next Topic Preview - KEPT ORIGINAL -->
+                <div style="margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #e6f2ff, #d6e8ff); border-radius: 12px; border-left: 4px solid #1a2980;">
+                    <h3 style="color: #1a2980; margin-bottom: 10px;">
+                        <i class="fas fa-arrow-right"></i> Next Topic: Atomic Theory
+                    </h3>
+                    <p style="color: #333; font-size: 15px;">
+                        <strong>Coming soon:</strong> Dalton's Atomic Theory, Thomson's Plum Pudding Model, 
+                        Rutherford's Gold Foil Experiment, Bohr's Model, Quantum Mechanical Model
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer - KEPT ORIGINAL -->
+        <div class="footer">
+            <button class="btn" onclick="window.print()" style="margin-bottom: 15px;">
+                <i class="fas fa-file-pdf"></i> Print to PDF
+            </button>
+            
+            <div class="designer-credit">
+                <p>Designed by <a href="https://wa.me/qr/5XXPE2NTKQGSO1" target="_blank">Kennis</a> for CHM 101/FSC 112 Students</p>
+                <p style="margin-top:10px;font-size:12px;color:#888;">© 2025 General Chemistry I - Complete Lecture Package</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated background elements - KEPT ORIGINAL
+        function createBackgroundElements() {
+            const bgContainer = document.getElementById('animated-bg');
+            const elements = ['⚛️', '⚡', '⚗️', '🔬', '🧪', '📊', '⚖️', '🧬', '🔍', '📈'];
+            
+            for (let i = 0; i < 25; i++) {
+                const element = document.createElement('div');
+                element.className = 'bg-element';
+                element.classList.add(['atom-bg', 'ion-bg', 'molecule-bg', 'electron-bg'][i % 4]);
+                element.innerHTML = elements[i % elements.length];
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                element.style.animationDuration = (Math.random() * 30 + 20) + 's';
+                element.style.animationDelay = Math.random() * 5 + 's';
+                element.style.opacity = Math.random() * 0.1 + 0.05;
+                bgContainer.appendChild(element);
+            }
+        }
+        
+        // Quiz data - KEPT ORIGINAL
+        const quizQuestions = [
+            {
+                question: "What is the basic unit of a chemical element?",
+                options: ["Molecule", "Atom", "Compound", "Ion"],
+                correct: 1
+            },
+            {
+                question: "How many atoms are in a molecule of O₂?",
+                options: ["1", "2", "3", "4"],
+                correct: 1
+            },
+            {
+                question: "Which of these is a compound?",
+                options: ["O₂", "N₂", "H₂O", "He"],
+                correct: 2
+            },
+            {
+                question: "What subatomic particle has a positive charge?",
+                options: ["Electron", "Neutron", "Proton", "Photon"],
+                correct: 2
+            },
+            {
+                question: "An ion with a positive charge is called:",
+                options: ["Anion", "Cation", "Neutron", "Isotope"],
+                correct: 1
+            },
+            {
+                question: "Which element exists as a monoatomic gas?",
+                options: ["Hydrogen", "Oxygen", "Neon", "Nitrogen"],
+                correct: 2
+            },
+            {
+                question: "What is the atomicity of O₃?",
+                options: ["1", "2", "3", "4"],
+                correct: 2
+            },
+            {
+                question: "Which is a polyatomic ion?",
+                options: ["Na⁺", "Cl⁻", "OH⁻", "Mg²⁺"],
+                correct: 2
+            },
+            {
+                question: "All compounds are:",
+                options: ["Elements", "Molecules", "Atoms", "Ions"],
+                correct: 1
+            },
+            {
+                question: "What is the formula for water?",
+                options: ["HO", "H₂O", "HO₂", "H₃O"],
+                correct: 1
+            },
+            {
+                question: "Which is an example of an ionic compound?",
+                options: ["CO₂", "H₂O", "NaCl", "O₂"],
+                correct: 2
+            },
+            {
+                question: "How many atoms in CaCO₃?",
+                options: ["3", "4", "5", "6"],
+                correct: 2
+            },
+            {
+                question: "What is the charge of a Group II metal ion?",
+                options: ["+1", "+2", "+3", "-1"],
+                correct: 1
+            },
+            {
+                question: "Which molecule is diatomic?",
+                options: ["O₃", "CO₂", "H₂", "H₂O"],
+                correct: 2
+            },
+            {
+                question: "What type of compound is CHCl₃?",
+                options: ["Ionic", "Molecular", "Metallic", "Network covalent"],
+                correct: 1
+            },
+            {
+                question: "The formula MgO indicates:",
+                options: ["Mg₂O₂ simplified", "Mg + O atoms", "Magnesium oxide", "All of the above"],
+                correct: 3
+            },
+            {
+                question: "Which is NOT a diatomic element?",
+                options: ["H₂", "N₂", "O₂", "Ar"],
+                correct: 3
+            },
+            {
+                question: "Atomicity refers to:",
+                options: ["Atomic number", "Atoms per molecule", "Atomic mass", "Atomic radius"],
+                correct: 1
+            },
+            {
+                question: "What is the oxidation state of oxygen in most compounds?",
+                options: ["-1", "-2", "+1", "+2"],
+                correct: 1
+            },
+            {
+                question: "Which compound contains a polyatomic ion?",
+                options: ["NaCl", "MgO", "CaCO₃", "H₂O"],
+                correct: 2
+            },
+            {
+                question: "How many different elements in H₂SO₄?",
+                options: ["2", "3", "4", "5"],
+                correct: 1
+            },
+            {
+                question: "What is the correct formula for magnesium hydroxide?",
+                options: ["MgOH", "Mg(OH)₂", "Mg₂OH", "MgO₂H₂"],
+                correct: 1
+            },
+            {
+                question: "Which is a molecular compound?",
+                options: ["KI", "Li₂CO₃", "H₂O₂", "CaCO₃"],
+                correct: 2
+            },
+            {
+                question: "Atoms become ions by:",
+                options: ["Gaining/losing protons", "Gaining/losing electrons", "Gaining/losing neutrons", "Changing atomic number"],
+                correct: 1
+            },
+            {
+                question: "What is the atomicity of P₄?",
+                options: ["1", "2", "3", "4"],
+                correct: 3
+            },
+            {
+                question: "Which is BOTH a molecule and a compound?",
+                options: ["O₂", "He", "CO₂", "Na⁺"],
+                correct: 2
+            },
+            {
+                question: "The compound Li₂CO₃ contains how many lithium atoms?",
+                options: ["1", "2", "3", "4"],
+                correct: 1
+            },
+            {
+                question: "What determines if a compound is ionic?",
+                options: ["Metal + Non-metal", "Non-metals only", "Same element atoms", "Number of atoms"],
+                correct: 0
+            },
+            {
+                question: "Which polyatomic ion has a -1 charge?",
+                options: ["NH₄⁺", "CO₃²⁻", "NO₃⁻", "PO₄³⁻"],
+                correct: 2
+            },
+            {
+                question: "Chemical formulas ensure compounds are:",
+                options: ["Colored", "Electrically neutral", "Solid at room temperature", "Reactive"],
+                correct: 1
+            }
+        ];
+        
+        // Generate quiz - KEPT ORIGINAL
+        function generateQuiz() {
+            const quizContainer = document.getElementById('quiz-questions');
+            quizContainer.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'quiz-question-card';
+                
+                const questionNumber = document.createElement('span');
+                questionNumber.className = 'question-number';
+                questionNumber.textContent = index + 1;
+                
+                const questionText = document.createElement('div');
+                questionText.className = 'question-text';
+                questionText.innerHTML = `<span class="question-number">${index + 1}</span> ${q.question}`;
+                
+                const optionsGrid = document.createElement('div');
+                optionsGrid.className = 'quiz-options-grid';
+                
+                const optionLetters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((option, optIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'quiz-option';
+                    optionDiv.dataset.question = index;
+                    optionDiv.dataset.option = optIndex;
+                    
+                    optionDiv.innerHTML = `
+                        <span class="option-letter">${optionLetters[optIndex]}</span>
+                        <span class="option-text">${option}</span>
+                    `;
+                    
+                    optionsGrid.appendChild(optionDiv);
+                });
+                
+                questionCard.appendChild(questionText);
+                questionCard.appendChild(optionsGrid);
+                quizContainer.appendChild(questionCard);
+            });
+            
+            // Add event listeners to options - IMPROVED FOR MOBILE
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.dataset.question);
+                    const optionIndex = parseInt(this.dataset.option);
+                    
+                    // Remove selected class from other options in same question
+                    const questionCard = this.closest('.quiz-question-card');
+                    questionCard.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Store selected answer
+                    quizQuestions[questionIndex].selected = optionIndex;
+                    
+                    // Visual feedback for mobile
+                    if (window.innerWidth <= 768) {
+                        this.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            this.style.transform = '';
+                        }, 150);
+                    }
+                });
+                
+                // Better touch handling for mobile
+                option.addEventListener('touchstart', function(e) {
+                    this.style.opacity = '0.8';
+                    e.preventDefault();
+                });
+                
+                option.addEventListener('touchend', function() {
+                    this.style.opacity = '1';
+                });
+            });
+        }
+        
+        // Submit quiz - KEPT ORIGINAL
+        document.getElementById('submit-quiz').addEventListener('click', function() {
+            let score = 0;
+            const total = quizQuestions.length;
+            
+            // Check answers
+            quizQuestions.forEach((q, index) => {
+                const questionCard = document.querySelector(`[data-question="${index}"]`).closest('.quiz-question-card');
+                const options = questionCard.querySelectorAll('.quiz-option');
+                
+                // Mark correct/incorrect
+                options.forEach((opt, optIndex) => {
+                    opt.classList.remove('correct', 'incorrect');
+                    if (optIndex === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (q.selected === optIndex) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                
+                // Update score
+                if (q.selected === q.correct) {
+                    score++;
+                }
+            });
+            
+            // Display results
+            const percentage = Math.round((score / total) * 100);
+            document.getElementById('score-display').textContent = `${score}/${total}`;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            
+            // Result message
+            let message = '';
+            if (percentage >= 90) message = "Excellent! You've mastered the concepts!";
+            else if (percentage >= 70) message = "Good job! You understand most concepts.";
+            else if (percentage >= 50) message = "Fair. Review the key concepts again.";
+            else message = "Needs improvement. Please review the lecture materials.";
+            
+            document.getElementById('result-message').textContent = message;
+            document.getElementById('quiz-results').style.display = 'block';
+            
+            // Scroll to results - SMOOTHER ON MOBILE
+            document.getElementById('quiz-results').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        });
+        
+        // Reset quiz - KEPT ORIGINAL
+        document.getElementById('reset-quiz').addEventListener('click', function() {
+            generateQuiz();
+            document.getElementById('quiz-results').style.display = 'none';
+            
+            // Reset selected answers
+            quizQuestions.forEach(q => {
+                q.selected = undefined;
+            });
+        });
+        
+        // Initialize - KEPT ORIGINAL WITH MOBILE IMPROVEMENTS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Only create background elements on desktop
+            if (window.innerWidth > 768) {
+                createBackgroundElements();
+            }
+            
+            generateQuiz();
+            
+            // Add hover effects to slide cards - ONLY ON DESKTOP
+            if (window.innerWidth > 768) {
+                const slideCards = document.querySelectorAll('.slide-card');
+                slideCards.forEach(card => {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-5px)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0)';
+                    });
+                });
+            }
+            
+            // Make sure quiz is properly displayed on all screens
+            function checkQuizLayout() {
+                const quizOptions = document.querySelectorAll('.quiz-options-grid');
+                quizOptions.forEach(grid => {
+                    if (window.innerWidth < 600) {
+                        grid.style.gridTemplateColumns = '1fr';
+                    } else {
+                        grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(250px, 1fr))';
+                    }
+                });
+                
+                // Adjust table container for mobile
+                const tableContainers = document.querySelectorAll('.table-container');
+                tableContainers.forEach(container => {
+                    if (window.innerWidth <= 768) {
+                        container.style.marginLeft = '-10px';
+                        container.style.marginRight = '-10px';
+                        container.style.width = 'calc(100% + 20px)';
+                    } else {
+                        container.style.marginLeft = '';
+                        container.style.marginRight = '';
+                        container.style.width = '';
+                    }
+                });
+            }
+            
+            window.addEventListener('resize', checkQuizLayout);
+            checkQuizLayout();
+            
+            // Prevent zoom on double tap for better mobile experience
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(event) {
+                const now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+            
+            // Better button handling for mobile
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                btn.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+        
+        // Handle orientation changes
+        window.addEventListener('orientationchange', function() {
+            setTimeout(function() {
+                location.reload();
+            }, 100);
+        });
+    </script>
+</body>
+</html>
